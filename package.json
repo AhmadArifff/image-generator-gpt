@@ -1,0 +1,29 @@
+{
+  "name": "gptcommand",
+  "version": "1.2.0",
+  "private": true,
+  "description": "AI Image Prompt Showcase, Interactive Studio & CMS",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:generate": "npm --workspace=@gptcommand/database run db:generate",
+    "db:push": "npm --workspace=@gptcommand/database run db:push",
+    "db:seed": "npm --workspace=@gptcommand/database run db:seed",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.14",
+    "typescript": "^5.4.5"
+  },
+  "packageManager": "npm@10.8.2",
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

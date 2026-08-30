@@ -1,0 +1,19 @@
+{
+  "name": "@gptcommand/ui",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.3.0"
+  },
+  "devDependencies": {
+    "@gptcommand/config": "*",
+    "tailwindcss": "^3.4.4",
+    "typescript": "^5.4.5"
+  }
+}

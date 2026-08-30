@@ -1,0 +1,10 @@
+{
+  "extends": "@gptcommand/config/typescript/tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "rootDir": "./",
+    "outDir": "./dist"
+  },
+  "include": ["src/**/*", "prisma/**/*"]
+}
