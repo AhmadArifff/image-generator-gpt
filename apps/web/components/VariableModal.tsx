@@ -31,24 +31,34 @@ export function VariableModal({ command, isOpen, onClose }: VariableModalProps) 
     }
   }, [command]);
 
-  // Compute slash command string (e.g. `/cutaway BMW M340i`)
+  // Compute slash command string (e.g. `/crosssection Modern Villa` or `/cutaway BMW`)
   const slashCommandString = useMemo(() => {
     if (!command) return "";
     const firstVarKey = command.defaultParams?.[0]?.key;
-    const subjectValue = firstVarKey && variables[firstVarKey] ? variables[firstVarKey] : command.defaultParams?.[0]?.default || "Subject";
-    return `${command.commandKey} ${subjectValue}`;
+    const subjectValue =
+      firstVarKey && variables[firstVarKey]
+        ? variables[firstVarKey]
+        : command.defaultParams?.[0]?.default || "Subject";
+    const key = command.commandKey.startsWith("/") ? command.commandKey : `/${command.commandKey}`;
+    return `${key} ${subjectValue}`;
   }, [command, variables]);
 
-  // Compute final compiled prompt
+  // Compute final compiled prompt with slash command prefix guaranteed
   const compiledPrompt = useMemo(() => {
     if (!command) return "";
     const result = compilePrompt(command.promptTemplate, {
       model: selectedModel,
       aspectRatio: selectedAspectRatio,
       variables,
+      commandKey: command.commandKey,
+      includeCommandPrefix: true,
       modelTemplates: (command.modelTemplates as Record<string, string>) || undefined,
     });
-    return result.isSuccess ? result.data : command.promptTemplate;
+    if (result.isSuccess) {
+      return result.data;
+    }
+    const key = command.commandKey.startsWith("/") ? command.commandKey : `/${command.commandKey}`;
+    return `${key} ${command.promptTemplate}`;
   }, [command, selectedModel, selectedAspectRatio, variables]);
 
   if (!isOpen || !command) return null;
@@ -70,7 +80,7 @@ export function VariableModal({ command, isOpen, onClose }: VariableModalProps) 
       await navigator.clipboard.writeText(compiledPrompt);
       setCopiedFull(true);
       soundFX.playCopySuccess();
-      toast.success("Full technical prompt copied to clipboard!");
+      toast.success("Full technical prompt copied with slash command prefix!");
 
       confetti({
         particleCount: 50,
@@ -212,7 +222,7 @@ export function VariableModal({ command, isOpen, onClose }: VariableModalProps) 
                         setVariables((prev) => ({ ...prev, [param.key]: e.target.value }))
                       }
                       className="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
-                      placeholder={`e.g. BMW M340i Sedan, Pepperoni Pizza, Rolex Watch...`}
+                      placeholder={`e.g. BMW M340i Sedan, Modern Villa, Pepperoni Pizza...`}
                     />
                   </div>
                 ))}
@@ -220,13 +230,14 @@ export function VariableModal({ command, isOpen, onClose }: VariableModalProps) 
             </div>
           )}
 
-          {/* Compiled Full Prompt Preview Box */}
+          {/* Compiled Full Prompt Preview Box with Slash Command Prefix */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                Full Technical Infographic Prompt
+              <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <Terminal className="h-3.5 w-3.5 text-cyan-400" />
+                <span>Full Prompt with Slash Command Prefix</span>
               </label>
-              <span className="text-[11px] text-slate-400">{compiledPrompt.length} characters</span>
+              <span className="text-[11px] text-slate-400 font-mono">{compiledPrompt.length} characters</span>
             </div>
             <div className="relative rounded-2xl border border-white/10 bg-slate-950 p-4 font-mono text-xs text-cyan-100/90 leading-relaxed shadow-inner">
               {compiledPrompt}

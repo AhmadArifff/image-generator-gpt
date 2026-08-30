@@ -5,6 +5,8 @@ export interface CompilePromptOptions {
   aspectRatio?: "1:1" | "16:9" | "9:16" | "4:5" | "21:9" | string;
   variables?: Record<string, string>;
   modelTemplates?: Record<string, string>;
+  commandKey?: string;
+  includeCommandPrefix?: boolean;
 }
 
 /**
@@ -19,6 +21,7 @@ export function extractVariables(template: string): string[] {
 
 /**
  * Compiles a raw prompt template containing `[Variable]` placeholders with user values.
+ * Automatically prefixes the slash command key (e.g. `/crosssection`) by default for seamless ChatGPT/AI execution.
  * Applies model-specific post-processing (such as `--ar` flags for Midjourney).
  */
 export function compilePrompt(
@@ -29,7 +32,14 @@ export function compilePrompt(
     return Result.fail("Invalid or empty prompt template");
   }
 
-  const { model = "ChatGPT", aspectRatio, variables = {}, modelTemplates } = options;
+  const {
+    model = "ChatGPT",
+    aspectRatio,
+    variables = {},
+    modelTemplates,
+    commandKey,
+    includeCommandPrefix = true,
+  } = options;
 
   // Use model-specific template override if provided
   let activeTemplate = template;
@@ -56,6 +66,14 @@ export function compilePrompt(
     }
     if (!compiled.includes("--v")) {
       compiled = `${compiled.trim()} --v 6.0`;
+    }
+  }
+
+  // Ensure slash command prefix is attached if commandKey is provided and not already present
+  if (includeCommandPrefix && commandKey) {
+    const prefix = commandKey.startsWith("/") ? commandKey : `/${commandKey}`;
+    if (!compiled.startsWith(prefix)) {
+      compiled = `${prefix} ${compiled.trim()}`;
     }
   }
 

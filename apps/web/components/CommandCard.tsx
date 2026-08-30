@@ -24,10 +24,19 @@ export function CommandCard({
 }: CommandCardProps) {
   const [copied, setCopied] = useState(false);
 
+  // Ensure prompt starts with commandKey (e.g. /crosssection Architectural longitudinal...)
+  const formattedPromptToCopy = React.useMemo(() => {
+    const key = command.commandKey.startsWith("/") ? command.commandKey : `/${command.commandKey}`;
+    if (command.promptTemplate.startsWith(key)) {
+      return command.promptTemplate;
+    }
+    return `${key} ${command.promptTemplate}`;
+  }, [command]);
+
   const handleQuickCopy = async (e: React.MouseEvent) => {
     e.stopPropagation();
     try {
-      await navigator.clipboard.writeText(command.promptTemplate);
+      await navigator.clipboard.writeText(formattedPromptToCopy);
       setCopied(true);
       soundFX.playCopySuccess();
       toast.success(`Copied ${command.commandKey} prompt!`);
@@ -107,9 +116,10 @@ export function CommandCard({
             </p>
           </div>
 
-          {/* Prompt Template Snippet */}
+          {/* Prompt Template Snippet with Slash Prefix */}
           <div className="rounded-xl border border-white/5 bg-slate-950/70 p-3 font-mono text-[11px] text-slate-300 line-clamp-2 leading-relaxed">
-            {command.promptTemplate}
+            <span className="text-cyan-400 font-bold mr-1.5">{command.commandKey}</span>
+            {command.promptTemplate.replace(new RegExp(`^\\s*${command.commandKey}\\s*`), "")}
           </div>
 
           {/* Tags */}
