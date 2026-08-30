@@ -12,6 +12,7 @@ import {
   Sparkles,
   ExternalLink,
   PlusCircle,
+  Inbox,
 } from "lucide-react";
 
 export function AdminSidebar() {
@@ -21,6 +22,7 @@ export function AdminSidebar() {
     { href: "/admin", label: "Dashboard Overview", icon: LayoutDashboard, exact: true },
     { href: "/admin/commands", label: "Prompt Commands", icon: Terminal },
     { href: "/admin/commands/new", label: "Add New Command", icon: PlusCircle },
+    { href: "/admin/submissions", label: "Submissions Queue", icon: Inbox },
     { href: "/admin/categories", label: "Categories Master", icon: Layers },
     { href: "/admin/tags", label: "Tags Master", icon: Tag },
     { href: "/admin/audit-logs", label: "Audit Trail Logs", icon: History },
@@ -79,7 +81,7 @@ export function AdminSidebar() {
             <ExternalLink className="h-3.5 w-3.5 text-cyan-400" />
             <span>View Live Showcase</span>
           </span>
-          <span className="text-[10px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400">21 cmds</span>
+          <span className="text-[10px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400">Live</span>
         </Link>
       </div>
     </aside>

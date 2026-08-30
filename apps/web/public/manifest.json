@@ -1,0 +1,21 @@
+{
+  "name": "gptcommand — AI Image Prompt Studio",
+  "short_name": "gptcommand",
+  "description": "21+ Technical AI Image Prompts with Interactive Before/After Comparisons",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#06B6D4",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

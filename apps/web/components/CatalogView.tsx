@@ -1,13 +1,16 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { Search, Sparkles, Filter, SlidersHorizontal, Tag as TagIcon } from "lucide-react";
+import React, { useState, useMemo, useEffect } from "react";
+import { Search, Sparkles, Filter, SlidersHorizontal, Tag as TagIcon, Bookmark } from "lucide-react";
 import { CommandCard } from "./CommandCard";
 import { VariableModal } from "./VariableModal";
 import { CommandPalette } from "./CommandPalette";
+import { CommunitySubmitModal } from "./CommunitySubmitModal";
+import { BookmarkVault } from "./BookmarkVault";
 import { Navbar } from "./Navbar";
 import { HeroShowcase } from "./HeroShowcase";
 import type { CommandDTO } from "@gptcommand/shared";
+import { toast } from "sonner";
 
 interface CategoryOption {
   id: string;
@@ -24,7 +27,40 @@ export function CatalogView({ initialCommands, categories }: CatalogViewProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
+  const [isBookmarkVaultOpen, setIsBookmarkVaultOpen] = useState(false);
   const [selectedCommandForModal, setSelectedCommandForModal] = useState<CommandDTO | null>(null);
+
+  // LocalStorage Bookmarks
+  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("gptcommand_saved_prompts");
+      if (saved) {
+        setBookmarkedIds(JSON.parse(saved));
+      }
+    } catch {}
+  }, []);
+
+  const toggleBookmark = (cmd: CommandDTO) => {
+    let updated: string[];
+    if (bookmarkedIds.includes(cmd.id)) {
+      updated = bookmarkedIds.filter((id) => id !== cmd.id);
+      toast.info(`Removed ${cmd.commandKey} from saved vault`);
+    } else {
+      updated = [...bookmarkedIds, cmd.id];
+      toast.success(`Saved ${cmd.commandKey} to offline vault!`);
+    }
+    setBookmarkedIds(updated);
+    try {
+      localStorage.setItem("gptcommand_saved_prompts", JSON.stringify(updated));
+    } catch {}
+  };
+
+  const bookmarkedCommands = useMemo(() => {
+    return initialCommands.filter((c) => bookmarkedIds.includes(c.id));
+  }, [initialCommands, bookmarkedIds]);
 
   // Filter commands
   const filteredCommands = useMemo(() => {
@@ -51,7 +87,12 @@ export function CatalogView({ initialCommands, categories }: CatalogViewProps) {
   return (
     <div className="min-h-screen bg-[#090D16] text-white flex flex-col">
       {/* Navigation */}
-      <Navbar onOpenPalette={() => setIsPaletteOpen(true)} />
+      <Navbar
+        onOpenPalette={() => setIsPaletteOpen(true)}
+        onOpenSubmitModal={() => setIsSubmitModalOpen(true)}
+        onOpenBookmarkVault={() => setIsBookmarkVaultOpen(true)}
+        bookmarkCount={bookmarkedIds.length}
+      />
 
       {/* Hero Section */}
       <HeroShowcase
@@ -128,6 +169,8 @@ export function CatalogView({ initialCommands, categories }: CatalogViewProps) {
               <CommandCard
                 key={command.id}
                 command={command}
+                isBookmarked={bookmarkedIds.includes(command.id)}
+                onToggleBookmark={toggleBookmark}
                 onCustomize={(cmd) => setSelectedCommandForModal(cmd)}
               />
             ))}
@@ -165,6 +208,26 @@ export function CatalogView({ initialCommands, categories }: CatalogViewProps) {
         command={selectedCommandForModal}
         isOpen={!!selectedCommandForModal}
         onClose={() => setSelectedCommandForModal(null)}
+      />
+
+      {/* Community Submit Modal */}
+      <CommunitySubmitModal
+        categories={categories}
+        isOpen={isSubmitModalOpen}
+        onClose={() => setIsSubmitModalOpen(false)}
+      />
+
+      {/* Offline Bookmark Vault Drawer */}
+      <BookmarkVault
+        isOpen={isBookmarkVaultOpen}
+        onClose={() => setIsBookmarkVaultOpen(false)}
+        bookmarkedCommands={bookmarkedCommands}
+        onRemoveBookmark={(id) => {
+          const updated = bookmarkedIds.filter((bid) => bid !== id);
+          setBookmarkedIds(updated);
+          localStorage.setItem("gptcommand_saved_prompts", JSON.stringify(updated));
+        }}
+        onSelectCommand={(cmd) => setSelectedCommandForModal(cmd)}
       />
 
       {/* Footer */}

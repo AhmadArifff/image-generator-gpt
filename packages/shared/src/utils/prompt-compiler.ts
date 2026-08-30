@@ -1,10 +1,20 @@
 import { Result } from "./result";
 
 export interface CompilePromptOptions {
-  model?: "ChatGPT" | "Midjourney" | "Flux";
-  aspectRatio?: "1:1" | "16:9" | "9:16" | "4:5" | "21:9";
+  model?: "ChatGPT" | "Midjourney" | "Flux" | string;
+  aspectRatio?: "1:1" | "16:9" | "9:16" | "4:5" | "21:9" | string;
   variables?: Record<string, string>;
   modelTemplates?: Record<string, string>;
+}
+
+/**
+ * Extracts variable names inside brackets [Variable] from a template string.
+ */
+export function extractVariables(template: string): string[] {
+  if (!template || typeof template !== "string") return [];
+  const matches = template.match(/\[([^\]]+)\]/g);
+  if (!matches) return [];
+  return Array.from(new Set(matches.map((m) => m.slice(1, -1).trim())));
 }
 
 /**
@@ -40,9 +50,12 @@ export function compilePrompt(
   });
 
   // Apply model-specific formatters
-  if (model === "Midjourney" && aspectRatio) {
-    if (!compiled.includes("--ar")) {
+  if (model.toUpperCase() === "MIDJOURNEY") {
+    if (aspectRatio && !compiled.includes("--ar")) {
       compiled = `${compiled.trim()} --ar ${aspectRatio}`;
+    }
+    if (!compiled.includes("--v")) {
+      compiled = `${compiled.trim()} --v 6.0`;
     }
   }
 

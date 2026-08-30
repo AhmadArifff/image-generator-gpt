@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy, Check, Sliders, ExternalLink, Sparkles } from "lucide-react";
+import { Copy, Check, Sliders, Bookmark } from "lucide-react";
 import { BeforeAfterSlider } from "./BeforeAfterSlider";
 import type { CommandDTO } from "@gptcommand/shared";
 import confetti from "canvas-confetti";
@@ -10,9 +10,16 @@ import { toast } from "sonner";
 interface CommandCardProps {
   command: CommandDTO;
   onCustomize: (command: CommandDTO) => void;
+  isBookmarked?: boolean;
+  onToggleBookmark?: (command: CommandDTO) => void;
 }
 
-export function CommandCard({ command, onCustomize }: CommandCardProps) {
+export function CommandCard({
+  command,
+  onCustomize,
+  isBookmarked = false,
+  onToggleBookmark,
+}: CommandCardProps) {
   const [copied, setCopied] = useState(false);
 
   const handleQuickCopy = async (e: React.MouseEvent) => {
@@ -21,12 +28,15 @@ export function CommandCard({ command, onCustomize }: CommandCardProps) {
       await navigator.clipboard.writeText(command.promptTemplate);
       setCopied(true);
       toast.success(`Copied ${command.commandKey} prompt!`);
-      
+
+      // Fire increment copy API asynchronously
+      fetch(`/api/commands/${command.id}/copy`, { method: "POST" }).catch(() => {});
+
       confetti({
         particleCount: 40,
         spread: 45,
         origin: { y: 0.85 },
-        colors: ["#06B6D4", "#6366F1"]
+        colors: ["#06B6D4", "#6366F1"],
       });
 
       setTimeout(() => setCopied(false), 2000);
@@ -49,14 +59,30 @@ export function CommandCard({ command, onCustomize }: CommandCardProps) {
 
       {/* Card Info Content */}
       <div className="flex flex-1 flex-col p-5 space-y-4">
-        {/* Header Key & Category */}
+        {/* Header Key & Category & Bookmark */}
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-lg bg-cyan-500/10 px-2.5 py-1 text-xs font-mono font-bold text-cyan-400 border border-cyan-500/20">
-            {command.commandKey}
-          </span>
-          <span className="text-[11px] font-medium text-slate-400">
-            {command.category?.name || "General"}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="rounded-lg bg-cyan-500/10 px-2.5 py-1 text-xs font-mono font-bold text-cyan-400 border border-cyan-500/20">
+              {command.commandKey}
+            </span>
+            <span className="text-[11px] font-medium text-slate-400">
+              {command.category?.name || "General"}
+            </span>
+          </div>
+
+          {onToggleBookmark && (
+            <button
+              onClick={() => onToggleBookmark(command)}
+              className={`p-1.5 rounded-lg border transition-colors ${
+                isBookmarked
+                  ? "border-amber-500/30 bg-amber-500/15 text-amber-400"
+                  : "border-white/5 bg-slate-850 text-slate-500 hover:text-slate-200"
+              }`}
+              title={isBookmarked ? "Remove Bookmark" : "Save Prompt Offline"}
+            >
+              <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? "fill-amber-400 text-amber-400" : ""}`} />
+            </button>
+          )}
         </div>
 
         {/* Title & Description */}

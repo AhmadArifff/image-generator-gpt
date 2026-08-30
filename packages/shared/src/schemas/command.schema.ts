@@ -10,9 +10,9 @@ export const ParameterSchema = z.object({
 export const CreateCommandSchema = z.object({
   commandKey: z.string().regex(/^\/[a-zA-Z0-9_\-]+$/, "Command key must start with / and contain only alphanumeric characters"),
   title: z.string().min(3, "Title must be at least 3 characters"),
-  slug: z.string().min(3, "Slug must be at least 3 characters"),
-  description: z.string().min(10, "Description must be at least 10 characters"),
-  promptTemplate: z.string().min(10, "Prompt template must be at least 10 characters"),
+  slug: z.string().min(2, "Slug must be at least 2 characters"),
+  description: z.string().optional().default(""),
+  promptTemplate: z.string().min(5, "Prompt template must be at least 5 characters"),
   modelTemplates: z.record(z.string()).optional(),
   supportedModels: z.array(z.string()).default(["ChatGPT", "Midjourney", "Flux"]),
   aspectRatioPresets: z.array(z.string()).default(["1:1", "16:9", "9:16", "4:5"]),
@@ -22,11 +22,11 @@ export const CreateCommandSchema = z.object({
   thumbnailUrl: z.string().url().optional(),
   blurHash: z.string().optional(),
   dominantColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Must be valid hex color").optional(),
-  categoryId: z.string().uuid("Valid category ID is required"),
+  categoryId: z.string().min(1, "Valid category ID is required"),
   status: z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]).default("PUBLISHED"),
   isFeatured: z.boolean().default(false),
   orderIndex: z.number().int().default(0),
-  tagIds: z.array(z.string().uuid()).default([])
+  tagIds: z.array(z.string()).default([])
 });
 
 export const UpdateCommandSchema = CreateCommandSchema.partial().extend({
@@ -47,18 +47,22 @@ export const TagSchema = z.object({
   slug: z.string().min(1, "Slug is required")
 });
 
-export const CommunitySubmissionSchema = z.object({
-  authorName: z.string().min(2, "Author name is required"),
-  authorEmail: z.string().email().optional().or(z.literal("")),
+export const CreateSubmissionSchema = z.object({
   commandKey: z.string().regex(/^\/[a-zA-Z0-9_\-]+$/, "Command key must start with /"),
   title: z.string().min(3, "Title is required"),
-  description: z.string().min(10, "Description is required"),
-  promptTemplate: z.string().min(10, "Prompt template is required"),
-  referenceUrl: z.string().url().optional().or(z.literal(""))
+  promptTemplate: z.string().min(5, "Prompt template is required"),
+  categoryId: z.string().optional(),
+  modelTarget: z.string().default("CHATGPT"),
+  submitterName: z.string().optional().default("Anonymous Creator"),
+  submitterEmail: z.string().email().optional().or(z.literal("")),
+  exampleImageUrl: z.string().url().optional().or(z.literal(""))
 });
+
+export const CommunitySubmissionSchema = CreateSubmissionSchema;
 
 export type CreateCommandInput = z.infer<typeof CreateCommandSchema>;
 export type UpdateCommandInput = z.infer<typeof UpdateCommandSchema>;
 export type CategoryInput = z.infer<typeof CategorySchema>;
 export type TagInput = z.infer<typeof TagSchema>;
+export type CreateSubmissionInput = z.infer<typeof CreateSubmissionSchema>;
 export type CommunitySubmissionInput = z.infer<typeof CommunitySubmissionSchema>;
