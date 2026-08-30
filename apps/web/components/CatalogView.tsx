@@ -1,14 +1,16 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
-import { Search, Sparkles, Filter, SlidersHorizontal, Tag as TagIcon, Bookmark } from "lucide-react";
+import { Search, Sparkles, Filter, SlidersHorizontal, Tag as TagIcon, Bookmark, Terminal } from "lucide-react";
 import { CommandCard } from "./CommandCard";
 import { VariableModal } from "./VariableModal";
 import { CommandPalette } from "./CommandPalette";
 import { CommunitySubmitModal } from "./CommunitySubmitModal";
 import { BookmarkVault } from "./BookmarkVault";
+import { CustomGPTSetupModal } from "./CustomGPTSetupModal";
 import { Navbar } from "./Navbar";
 import { HeroShowcase } from "./HeroShowcase";
+import { soundFX } from "@/lib/sound-fx";
 import type { CommandDTO } from "@gptcommand/shared";
 import { toast } from "sonner";
 
@@ -29,6 +31,7 @@ export function CatalogView({ initialCommands, categories }: CatalogViewProps) {
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [isBookmarkVaultOpen, setIsBookmarkVaultOpen] = useState(false);
+  const [isCustomGPTSetupOpen, setIsCustomGPTSetupOpen] = useState(false);
   const [selectedCommandForModal, setSelectedCommandForModal] = useState<CommandDTO | null>(null);
 
   // LocalStorage Bookmarks
@@ -91,13 +94,15 @@ export function CatalogView({ initialCommands, categories }: CatalogViewProps) {
         onOpenPalette={() => setIsPaletteOpen(true)}
         onOpenSubmitModal={() => setIsSubmitModalOpen(true)}
         onOpenBookmarkVault={() => setIsBookmarkVaultOpen(true)}
+        onOpenCustomGPTSetup={() => setIsCustomGPTSetupOpen(true)}
         bookmarkCount={bookmarkedIds.length}
       />
 
-      {/* Hero Section */}
+      {/* Hero Section with 3D Canvas & Interactive ChatGPT Simulator */}
       <HeroShowcase
         featuredCommand={featuredCommand}
         onOpenPalette={() => setIsPaletteOpen(true)}
+        onOpenCustomGPTSetup={() => setIsCustomGPTSetupOpen(true)}
       />
 
       {/* Catalog Main Content */}
@@ -127,7 +132,10 @@ export function CatalogView({ initialCommands, categories }: CatalogViewProps) {
           {/* Category Tabs / Filters */}
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => setSelectedCategory("all")}
+              onClick={() => {
+                soundFX.playClick();
+                setSelectedCategory("all");
+              }}
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold border transition-all ${
                 selectedCategory === "all"
                   ? "bg-cyan-500/20 border-cyan-400 text-cyan-300 shadow-sm shadow-cyan-500/20"
@@ -139,7 +147,10 @@ export function CatalogView({ initialCommands, categories }: CatalogViewProps) {
             {categories.map((cat) => (
               <button
                 key={cat.id}
-                onClick={() => setSelectedCategory(cat.slug)}
+                onClick={() => {
+                  soundFX.playClick();
+                  setSelectedCategory(cat.slug);
+                }}
                 className={`rounded-xl px-3.5 py-2 text-xs font-semibold border transition-all ${
                   selectedCategory === cat.slug
                     ? "bg-cyan-500/20 border-cyan-400 text-cyan-300 shadow-sm shadow-cyan-500/20"
@@ -162,7 +173,7 @@ export function CatalogView({ initialCommands, categories }: CatalogViewProps) {
           )}
         </div>
 
-        {/* Catalog Grid */}
+        {/* Catalog 3D Tilt Grid */}
         {filteredCommands.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredCommands.map((command) => (
@@ -215,6 +226,12 @@ export function CatalogView({ initialCommands, categories }: CatalogViewProps) {
         categories={categories}
         isOpen={isSubmitModalOpen}
         onClose={() => setIsSubmitModalOpen(false)}
+      />
+
+      {/* Master Custom GPT Setup Modal */}
+      <CustomGPTSetupModal
+        isOpen={isCustomGPTSetupOpen}
+        onClose={() => setIsCustomGPTSetupOpen(false)}
       />
 
       {/* Offline Bookmark Vault Drawer */}

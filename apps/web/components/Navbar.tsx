@@ -2,12 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { Sparkles, Command, Bookmark, PlusCircle, Shield } from "lucide-react";
+import { Sparkles, Command, Bookmark, PlusCircle, Shield, Terminal } from "lucide-react";
+import { soundFX } from "@/lib/sound-fx";
 
 interface NavbarProps {
   onOpenPalette: () => void;
   onOpenSubmitModal?: () => void;
   onOpenBookmarkVault?: () => void;
+  onOpenCustomGPTSetup?: () => void;
   bookmarkCount?: number;
 }
 
@@ -15,6 +17,7 @@ export function Navbar({
   onOpenPalette,
   onOpenSubmitModal,
   onOpenBookmarkVault,
+  onOpenCustomGPTSetup,
   bookmarkCount = 0,
 }: NavbarProps) {
   return (
@@ -39,7 +42,10 @@ export function Navbar({
         <div className="flex items-center gap-2.5">
           {/* Quick Search Shortcut Bar */}
           <button
-            onClick={onOpenPalette}
+            onClick={() => {
+              soundFX.playOpenModal();
+              onOpenPalette();
+            }}
             className="hidden sm:flex items-center gap-2 rounded-xl border border-white/10 bg-slate-900/80 px-3.5 py-1.5 text-xs text-slate-400 hover:border-cyan-500/40 hover:text-slate-200 transition-all shadow-inner"
           >
             <Command className="h-3.5 w-3.5 text-cyan-400" />
@@ -49,10 +55,28 @@ export function Navbar({
             </kbd>
           </button>
 
+          {/* Setup ChatGPT Slash Mode Button */}
+          {onOpenCustomGPTSetup && (
+            <button
+              onClick={() => {
+                soundFX.playOpenModal();
+                onOpenCustomGPTSetup();
+              }}
+              className="flex items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+              title="Setup Custom Instructions / GPT"
+            >
+              <Terminal className="h-3.5 w-3.5 text-cyan-400" />
+              <span className="hidden lg:inline">ChatGPT Slash Mode</span>
+            </button>
+          )}
+
           {/* Bookmark Vault Button */}
           {onOpenBookmarkVault && (
             <button
-              onClick={onOpenBookmarkVault}
+              onClick={() => {
+                soundFX.playOpenModal();
+                onOpenBookmarkVault();
+              }}
               className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
               title="Offline Saved Prompts"
             >
@@ -69,8 +93,11 @@ export function Navbar({
           {/* Submit Prompt Button */}
           {onOpenSubmitModal && (
             <button
-              onClick={onOpenSubmitModal}
-              className="flex items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-bold text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+              onClick={() => {
+                soundFX.playOpenModal();
+                onOpenSubmitModal();
+              }}
+              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-900/80 px-3.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-800 hover:text-white transition-colors"
             >
               <PlusCircle className="h-3.5 w-3.5 text-cyan-400" />
               <span className="hidden sm:inline">Submit Prompt</span>
