@@ -18,7 +18,7 @@ async function main() {
     create: {
       email: "admin@gptcommand.dev",
       name: "Lead System Admin",
-      passwordHash: "$2b$10$epGk0bY63J2w7s/9zM9R7e29gUjXnNqH4.F05UjXzN1e1zZ8bX6v6", // Secure hashed placeholder
+      passwordHash: "$2b$10$epGk0bY63J2w7s/9zM9R7e29gUjXnNqH4.F05UjXzN1e1zZ8bX6v6",
       role: "SUPERADMIN",
       isActive: true
     }
@@ -70,404 +70,384 @@ async function main() {
   }
   console.log(`🏷️ Tags seeded: ${tagMap.size}`);
 
-  // 4. Seed 21 Initial Prompt Commands
+  // 4. Seed 21 Initial Prompt Commands with Technical Infographic & Pointer Annotations
   const initialCommands = [
     {
-      commandKey: "/anatomy",
-      title: "Biological & Mechanical Anatomy",
-      slug: "biological-mechanical-anatomy",
-      description: "Anatomi internal struktur biologis atau mekanis kompleks dengan penunjuk label detail dan transparansi organ/komponen.",
-      promptTemplate: "Ultra-detailed scientific cross-section anatomy illustration of [Subject], showing intricate internal organs, glowing neural pathways, precise Latin scientific callouts, studio neutral lighting, rendered in high clarity 8k.",
+      commandKey: "/cutaway",
+      title: "Photorealistic 3D Technical Cutaway",
+      slug: "photorealistic-3d-technical-cutaway",
+      description: "Visualisasi potongan 3D produk/kendaraan dengan interior mekanik terekspos dan label penunjuk spesifikasi teknis lengkap.",
+      promptTemplate: "Photorealistic 3D technical cutaway section diagram of [Subject], top-left bold brand logo and title header '[Subject] CUTAWAY', half solid exterior body shell and half precisely cut open exposing engine, powertrain, suspension, transmission, chassis structure and interior seating, surrounded by fine white callout pointer lines and technical specification labels in clean modern typography, dark neutral studio gradient background, high-end commercial automotive technical illustration, 8k octane render.",
       defaultParams: [
-        { key: "Subject", label: "Subject / Creature / Organism", default: "Cybernetic Human Heart" }
+        { key: "Subject", label: "Vehicle / Machine / Object", default: "BMW M340i xDrive Sedan" }
+      ],
+      categorySlug: "technical-engineering",
+      beforeImageUrl: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#06B6D4",
+      tags: ["technical", "3d-render", "product-design", "infographic"]
+    },
+    {
+      commandKey: "/anatomy",
+      title: "Exploded Anatomy & Layer Breakdown",
+      slug: "exploded-anatomy-layer-breakdown",
+      description: "Anatomi terurai bertingkat dengan penunjuk garis label bahan/lapisan dari dasar hingga atas.",
+      promptTemplate: "Technical scientific exploded anatomy breakdown diagram of [Subject], top-left bold title '[Subject] ANATOMY', separated levitating layers floating sequentially in zero gravity, connected with neat fine-line callout pointer labels specifying ingredients, materials, and internal layers, clean neutral studio background, isometric perspective, hyper-detailed 8k commercial render.",
+      defaultParams: [
+        { key: "Subject", label: "Subject / Food / Biological Object", default: "Pepperoni Pizza" }
       ],
       categorySlug: "3d-exploded-anatomy",
-      beforeImageUrl: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=1000&auto=format&fit=crop&q=80",
+      beforeImageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1000&auto=format&fit=crop&q=80",
       dominantColor: "#06B6D4",
-      tags: ["anatomy", "science", "3d-render"]
+      tags: ["anatomy", "culinary", "3d-render", "infographic"]
+    },
+    {
+      commandKey: "/microscopic",
+      title: "Colorized Scanning Electron Microscope (SEM)",
+      slug: "colorized-scanning-electron-microscope",
+      description: "Foto mikroskop elektron 50.000x dengan false-color luminescence memperlihatkan kristal permukaan nano.",
+      promptTemplate: "Colorized scanning electron microscope (SEM) photo of [MaterialOrOrganism], top-left title '[MaterialOrOrganism] NANOSCALE 50,000x', extreme 50,000x magnification showing atomic crystalline surface textures, high depth of field, false-color electron luminescence, labeled scientific scale bar (10 µm), scientifically accurate nanostructure.",
+      defaultParams: [
+        { key: "MaterialOrOrganism", label: "Material / Cell / Specimen", default: "Roasted Coffee Bean" }
+      ],
+      categorySlug: "scientific-educational",
+      beforeImageUrl: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#38BDF8",
+      tags: ["science", "technical", "infographic"]
+    },
+    {
+      commandKey: "/explodedview",
+      title: "Precision CAD Mechanical Exploded View",
+      slug: "precision-cad-mechanical-exploded-view",
+      description: "Diagram CAD terurai presisi di sepanjang garis sumbu aksial perakitan.",
+      promptTemplate: "Ultra-precise mechanical CAD exploded view diagram of [Object], top-left title '[Object] ASSEMBLY EXPLODED VIEW', all interior gears, screws, bearings, and casing levitating in disassembled alignment along dashed axial guide lines, labeled component callout numbers, dark blueprint gradient background, isometric technical render.",
+      defaultParams: [
+        { key: "Object", label: "Target Machine / Device", default: "Automatic Mechanical Watch" }
+      ],
+      categorySlug: "technical-engineering",
+      beforeImageUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#6366F1",
+      tags: ["3d-render", "technical", "product-design"]
+    },
+    {
+      commandKey: "/blueprint",
+      title: "Vintage Cyanotype Architectural Blueprint",
+      slug: "vintage-cyanotype-architectural-blueprint",
+      description: "Skema cetak biru cyanotype vintage dengan garis kisi putih dan tampak multi-sudut ortografis.",
+      promptTemplate: "Vintage architectural cyanotype blueprint schematic of [Subject], top-left title '[Subject] TECHNICAL SCHEMATIC', white architectural drafting grid lines on deep Prussian blue paper, technical measurement annotations, orthogonal multi-angle orthographic views (Front, Side, Top, Cross-Section).",
+      defaultParams: [
+        { key: "Subject", label: "Architecture / Vehicle / Invention", default: "Racing Drone Quadcopter" }
+      ],
+      categorySlug: "technical-engineering",
+      beforeImageUrl: "https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#3B82F6",
+      tags: ["blueprint", "technical", "infographic"]
     },
     {
       commandKey: "/xray",
-      title: "High-Contrast X-Ray Diagnostic",
-      slug: "high-contrast-xray-diagnostic",
-      description: "Tampilan tembus pandang sinar-X monokrom/cyan dengan densitas material dan tulang bergradasi presisi.",
-      promptTemplate: "High-voltage medical X-ray photography of [Object], transparent skeletal view, dense inner circuitry and bone structure visible in luminous cyan on pitch black background, photorealistic inverted radiological scan.",
+      title: "Diagnostic Radiological X-Ray Scan",
+      slug: "diagnostic-radiological-xray-scan",
+      description: "Tampilan tembus pandang sinar-X monokrom/cyan dengan densitas material bergradasi presisi.",
+      promptTemplate: "High-voltage medical radiographic X-ray scan of [Object], top-left diagnostic header '[Object] X-RAY DENSITY SCAN', transparent fluoroscopy view, dense inner circuitry, metallic screws, and bone structures visible in luminous cyan on pitch black background, photorealistic radiological scan.",
       defaultParams: [
-        { key: "Object", label: "Target Object", default: "Vintage Mechanical Camera" }
+        { key: "Object", label: "Target Object / Body Part", default: "Vintage Mechanical Camera" }
       ],
       categorySlug: "technical-engineering",
       beforeImageUrl: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=1000&auto=format&fit=crop&q=80",
       afterImageUrl: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#38BDF8",
+      dominantColor: "#06B6D4",
       tags: ["technical", "science"]
     },
     {
-      commandKey: "/blueprint",
-      title: "Cyanotype Engineering Blueprint",
-      slug: "cyanotype-engineering-blueprint",
-      description: "Sketsa arsitektur/teknik garis putih/cyan presisi di atas kertas cetak biru bertekstur grid ISO.",
-      promptTemplate: "Architectural master blueprint of [Subject], crisp white and cyan schematics, precise dimension annotations, isometric draft grid, title block with ISO metrics, clean vintage cyanotype paper texture.",
+      commandKey: "/ingredientexplosion",
+      title: "Commercial Culinary Ingredient Explosion",
+      slug: "commercial-culinary-ingredient-explosion",
+      description: "Foto aksi kecepatan tinggi dengan bahan baku meledak secara radial di udara dalam gravitasi nol.",
+      promptTemplate: "High-speed commercial advertising photograph of [FoodOrItem] with all fresh raw ingredients exploding radially outward mid-air, dynamic liquid splashes, water droplets, and seasoning spices suspended in zero gravity, dramatic commercial studio lighting, 8k food photography.",
       defaultParams: [
-        { key: "Subject", label: "Architectural / Machine Concept", default: "Futuristic Lunar Space Station" }
+        { key: "FoodOrItem", label: "Culinary Dish / Beverage", default: "Double Gourmet Cheeseburger" }
       ],
-      categorySlug: "technical-engineering",
-      beforeImageUrl: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#0284C7",
-      tags: ["blueprint", "technical", "isometric"]
+      categorySlug: "commercial-product",
+      beforeImageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#F59E0B",
+      tags: ["culinary", "product-design", "cinematic"]
+    },
+    {
+      commandKey: "/footweartechpack",
+      title: "Industrial Sneaker Tech Pack Specification",
+      slug: "industrial-sneaker-tech-pack-specification",
+      description: "Lembar spesifikasi desain industri sepatu dengan lapisan sol terurai dan palet warna pantone.",
+      promptTemplate: "Industrial footwear design specification tech pack sheet for [ShoeType], top-left title '[ShoeType] DESIGN TECH PACK', exploded sole cushioning layers (outsole, EVA midsole, zoom air unit, insole), labeled material callouts, colorway pantone swatches, orthographic front, side, and bottom outsole tread views, clean white drafting backdrop.",
+      defaultParams: [
+        { key: "ShoeType", label: "Sneaker / Footwear Model", default: "Futuristic Cyberpunk Running Shoe" }
+      ],
+      categorySlug: "commercial-product",
+      beforeImageUrl: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#EC4899",
+      tags: ["product-design", "technical", "infographic"]
     },
     {
       commandKey: "/layers",
-      title: "Vertical Material Layers Deconstruction",
-      slug: "vertical-material-layers-deconstruction",
-      description: "Pemisahan lapisan material produk secara bertingkat di udara untuk memperlihatkan tekstur tiap komponen.",
-      promptTemplate: "Suspended vertical exploded layers of [Product], showing [MaterialLayers], each layer floating with clean drop shadows, crisp studio lighting, neutral minimal background, industrial design portfolio render.",
+      title: "Separated Translucent Layer Stack",
+      slug: "separated-translucent-layer-stack",
+      description: "Diagram tumpukan lapisan terpisah secara horizontal memperlihatkan komposisi bertahap.",
+      promptTemplate: "Step-by-step separated layer stack diagram of [Object], top-left title '[Object] LAYER DECONSTRUCTION', horizontal floating translucent glass planes showing sequential composition from foundation to top finish, fine pointer labels explaining each layer, clean modern technical backdrop.",
       defaultParams: [
-        { key: "Product", label: "Product Name", default: "Ergonomic Mechanical Keyboard" },
-        { key: "MaterialLayers", label: "Materials Description", default: "brushed aluminum top plate, gasket silicone foam, PCB motherboard, and frosted polycarbonate base" }
+        { key: "Object", label: "Architecture / Screen / UI / Landscape", default: "Smartphone OLED Display Assembly" }
       ],
       categorySlug: "3d-exploded-anatomy",
-      beforeImageUrl: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#6366F1",
-      tags: ["3d-render", "product-design"]
-    },
-    {
-      commandKey: "/explodedview",
-      title: "3D Isometric Exploded View",
-      slug: "3d-isometric-exploded-view",
-      description: "Komponen produk dibongkar terurai di ruang 3D secara rapi dan simetris (knolling layout).",
-      promptTemplate: "Ultra-detailed 3D exploded view of [Device], all internal gears, screws, and modular parts floating in neat isometric separation, studio rim lighting, matte dark graphite background, Octane render 8k.",
-      defaultParams: [
-        { key: "Device", label: "Device / Object", default: "Mechanical Automatic Chronograph Watch" }
-      ],
-      categorySlug: "3d-exploded-anatomy",
-      beforeImageUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1000&auto=format&fit=crop&q=80",
+      beforeImageUrl: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=1000&auto=format&fit=crop&q=80",
       dominantColor: "#8B5CF6",
-      tags: ["3d-render", "isometric", "product-design"]
+      tags: ["3d-render", "technical", "infographic"]
     },
     {
       commandKey: "/360view",
-      title: "360-Degree Orthographic Multi-Angle",
-      slug: "360-degree-orthographic-multi-angle",
-      description: "Grid multi-sudut pandang (Front, Side, Back, 3/4 Isometric, Top) dalam 1 kanvas studio terisolasi.",
-      promptTemplate: "Character model turnaround sheet showing [CharacterOrObject] in 5 synchronized angles (Front view, Side profile, Back view, 3/4 Perspective, Top view), consistent proportions, neutral studio backdrop, 3D artist reference sheet.",
+      title: "4-Panel Turnaround Product Showcase",
+      slug: "4-panel-turnaround-product-showcase",
+      description: "Tampilan multi-sudut simultan 4 panel (Depan, Samping, Perspektif 3/4, Belakang).",
+      promptTemplate: "Simultaneous 4-panel multi-angle studio turnaround showcase of [Subject], top-left title '[Subject] 360° TURNAROUND', 4 aligned views (Front Elevation, 3/4 Dynamic Perspective, Side Profile, Rear View) on a clean minimal pedestal, neutral studio lighting, 8k render.",
       defaultParams: [
-        { key: "CharacterOrObject", label: "Character or Prop", default: "Cyberpunk Tactical Drone" }
+        { key: "Subject", label: "Character / Vehicle / Industrial Asset", default: "Concept Electric Hypercar" }
       ],
-      categorySlug: "3d-exploded-anatomy",
-      beforeImageUrl: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#EC4899",
-      tags: ["3d-render", "isometric"]
-    },
-    {
-      commandKey: "/microscopic",
-      title: "Electron Microscopic Nano Zoom",
-      slug: "electron-microscopic-nano-zoom",
-      description: "Tampilan pembesaran ekstrem gaya Scanning Electron Microscope (SEM) dengan tekstur partikel nano.",
-      promptTemplate: "Colorized scanning electron microscope (SEM) photo of [MaterialOrOrganism], extreme 50,000x magnification showing atomic crystalline surface textures, depth of field, false-color electron luminescence.",
-      defaultParams: [
-        { key: "MaterialOrOrganism", label: "Microscopic Specimen", default: "Graphene Nanotube Lattice" }
-      ],
-      categorySlug: "scientific-educational",
-      beforeImageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#10B981",
-      tags: ["science", "technical"]
-    },
-    {
-      commandKey: "/cutaway",
-      title: "Automotive & Mechanical Cutaway",
-      slug: "automotive-mechanical-cutaway",
-      description: "Potongan bodi kendaraan atau mesin yang memperlihatkan powertrain dan sistem mekanis interior.",
-      promptTemplate: "Hyper-realistic section cutaway of [VehicleOrMachine], outer shell partially sliced open to expose inner pistons, turbochargers, electrical routing, highly detailed engineering rendering, studio spotlights.",
-      defaultParams: [
-        { key: "VehicleOrMachine", label: "Vehicle / Machinery", default: "Formula 1 Hybrid Racecar" }
-      ],
-      categorySlug: "technical-engineering",
+      categorySlug: "commercial-product",
       beforeImageUrl: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#F59E0B",
-      tags: ["technical", "3d-render"]
+      afterImageUrl: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#10B981",
+      tags: ["3d-render", "product-design", "cinematic"]
     },
     {
       commandKey: "/handwritten",
-      title: "Da Vinci Renaissance Journal Sketch",
-      slug: "da-vinci-renaissance-journal-sketch",
-      description: "Sketsa konsep jurnal penemu kuno bergaya Leonardo da Vinci dengan tinta sepia dan tulisan cermin.",
-      promptTemplate: "Authentic Renaissance inventor sketchbook page by Leonardo da Vinci illustrating [InventionConcept], brown sepia ink quill drawings, anatomical crosshatching, Italian cursive notes, aged parchment texture, stained deckle edges.",
+      title: "Da Vinci Codex Sketchbook Journal",
+      slug: "da-vinci-codex-sketchbook-journal",
+      description: "Halaman jurnal sketsa vintage ala Da Vinci dengan tinta sepia dan tulisan tangan beranotasi.",
+      promptTemplate: "Vintage Renaissance Da Vinci sketchbook codex journal page of [Subject], top-left title '[Subject] CODEX MANUSCRIPT', sepia ink cross-hatching, weathered aged parchment paper, handwritten cursive mirror-script annotations, mechanical gear diagrams and anatomical studies, museum archival quality.",
       defaultParams: [
-        { key: "InventionConcept", label: "Invention Concept", default: "Ornithopter Flying Machine with Feather Gears" }
+        { key: "Subject", label: "Invention / Biological Specimen", default: "Ornithopter Flying Machine" }
       ],
       categorySlug: "artistic-conceptual",
       beforeImageUrl: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000&auto=format&fit=crop&q=80",
       afterImageUrl: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=1000&auto=format&fit=crop&q=80",
       dominantColor: "#D97706",
-      tags: ["infographic", "technical"]
+      tags: ["infographic", "science"]
     },
     {
-      commandKey: "/ingredientexplosion",
-      title: "High-Speed Dynamic Ingredient Explosion",
-      slug: "high-speed-dynamic-ingredient-explosion",
-      description: "Ledakan dinamis bahan baku kuliner melayang dramatis dengan percikan cairan di sekitar produk utama.",
-      promptTemplate: "Commercial food photography of [FoodOrDrink], dynamic zero-gravity explosion of fresh ingredients: [IngredientsList] flying through air, crisp liquid droplets frozen at 1/8000s shutter speed, dramatic studio lighting, 8k commercial quality.",
+      commandKey: "/labeledingredientbreakdown",
+      title: "Flat Lay Knolling Ingredient Breakdown",
+      slug: "flat-lay-knolling-ingredient-breakdown",
+      description: "Penataan simetris knolling seluruh bahan penyusun dengan tipografi label rapi.",
+      promptTemplate: "Top-down flat lay knolling arrangement breakdown of all raw ingredients that compose [DishOrProduct], top-left title '[DishOrProduct] INGREDIENT BREAKDOWN', perfectly spaced on a dark slate stone surface, clean white minimalist label text pointing to each item, commercial culinary photography.",
       defaultParams: [
-        { key: "FoodOrDrink", label: "Main Food / Beverage", default: "Artisan Double Cheeseburger" },
-        { key: "IngredientsList", label: "Flying Ingredients", default: "flying sesame seeds, melting cheddar splashes, crispy bacon strips, and ripe tomato slices" }
+        { key: "DishOrProduct", label: "Dish / Beverage / Cocktail", default: "Traditional Italian Pasta Carbonara" }
       ],
       categorySlug: "commercial-product",
-      beforeImageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#EF4444",
-      tags: ["culinary", "product-design", "cinematic"]
-    },
-    {
-      commandKey: "/footweartechpack",
-      title: "Industrial Footwear Tech Pack Spec",
-      slug: "industrial-footwear-tech-pack-spec",
-      description: "Lembar spesifikasi teknis desain sepatu olahraga dengan detail pola potongan, busa midsole, dan outsole.",
-      promptTemplate: "Professional industrial footwear design tech pack for [ShoeModel], exploded upper mesh construction, EVA foam midsole density specs, rubber traction tread pattern, Pantone color callout swatches, technical clean CAD layout.",
-      defaultParams: [
-        { key: "ShoeModel", label: "Shoe Model Name", default: "Trail Running Cyberpunk Sneaker" }
-      ],
-      categorySlug: "commercial-product",
-      beforeImageUrl: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#14B8A6",
-      tags: ["product-design", "technical"]
-    },
-    {
-      commandKey: "/labeledingredients",
-      title: "Knolling Labeled Ingredient Breakdown",
-      slug: "knolling-labeled-ingredient-breakdown",
-      description: "Penataan bahan baku makanan secara knolling simetris dari atas lengkap dengan label tipografi rapi.",
-      promptTemplate: "Flat lay knolling photography of [DishRecipe], every raw ingredient sorted in neat geometric grid with clean minimalist typography labels, pristine marble countertop, soft natural morning diffuse lighting.",
-      defaultParams: [
-        { key: "DishRecipe", label: "Dish / Recipe", default: "Traditional Japanese Tonkotsu Ramen" }
-      ],
-      categorySlug: "commercial-product",
-      beforeImageUrl: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1557872943-16a5ac26437e?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#F97316",
-      tags: ["culinary", "infographic"]
+      beforeImageUrl: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1621996346565-e3d5d62810f2?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#F59E0B",
+      tags: ["culinary", "product-design", "infographic"]
     },
     {
       commandKey: "/factoryline",
-      title: "Automated Robotic Factory Assembly Line",
-      slug: "automated-robotic-factory-assembly-line",
-      description: "Proses manufaktur dan perakitan produk pada ban berjalan industri otomatis dengan lengan robotik.",
-      promptTemplate: "High-tech smart factory automated assembly line manufacturing [ProductBeingAssembled], glowing orange robotic welding arms, precision conveyor belts, steam and spark atmosphere, cinematic wide perspective, depth of field.",
+      title: "Smart Automated Factory Assembly Line",
+      slug: "smart-automated-factory-assembly-line",
+      description: "Lini perakitan otomatis pabrik pintar dengan lengan robotik dan kalibrasi laser presisi.",
+      promptTemplate: "High-tech automated smart factory assembly conveyor line manufacturing [Product], top-left title '[Product] AUTOMATED ASSEMBLY LINE', multi-axis robotic welding arms, precision laser calibration beams, sparkling sparks, cool industrial cleanroom lighting, depth of field.",
       defaultParams: [
-        { key: "ProductBeingAssembled", label: "Assembled Product", default: "Electric Vehicle Battery Module" }
+        { key: "Product", label: "Manufactured Product / Vehicle", default: "Lithium Battery EV Pack" }
       ],
-      categorySlug: "commercial-product",
+      categorySlug: "technical-engineering",
       beforeImageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1000&auto=format&fit=crop&q=80",
       afterImageUrl: "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#64748B",
+      dominantColor: "#6366F1",
       tags: ["technical", "cinematic"]
     },
     {
       commandKey: "/shotsetup",
-      title: "Behind-the-Scenes Cinematic Studio Shot Setup",
-      slug: "behind-the-scenes-cinematic-studio-shot-setup",
-      description: "Tampilan di balik layar setup kamera studio film, lighting softbox, c-stand, dan rig kamera sinematik.",
-      promptTemplate: "Behind the scenes movie production set showing the camera lighting setup for [SceneDescription], ARRI Alexa 65 on dolly track, overhead diffused softboxes, C-stands, flag scrims, realistic film crew environment.",
+      title: "Hollywood Cinematic Film Set Diagram",
+      slug: "hollywood-cinematic-film-set-diagram",
+      description: "Diagram tata letak kamera, lighting crane, dan blocking aktor di balik layar produksi film.",
+      promptTemplate: "Behind-the-scenes cinematic Hollywood film production set schematic diagram for [Scene], top-left title '[Scene] LIGHTING & CAMERA SETUP', showing cinema camera crane positions, key light softbox angles, c-stands, boom mics, and actor blocking marks, top-down isometric blueprint render.",
       defaultParams: [
-        { key: "SceneDescription", label: "Filmed Scene", default: "Noir Detective Interrogation Room" }
+        { key: "Scene", label: "Movie Scene Type", default: "Cyberpunk Alleyway Rain Shoot" }
       ],
       categorySlug: "commercial-product",
       beforeImageUrl: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1518135714426-c18f5ffb6f4d?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1000&auto=format&fit=crop&q=80",
       dominantColor: "#A855F7",
-      tags: ["cinematic", "technical"]
+      tags: ["cinematic", "technical", "infographic"]
     },
     {
-      commandKey: "/whiteboard",
-      title: "Interactive Visual Learning Whiteboard",
-      slug: "interactive-visual-learning-whiteboard",
-      description: "Ilustrasi konsep edukasi gaya infografis papan tulis interaktif dengan flowchart dan doodle berwarna.",
-      promptTemplate: "Clean whiteboard infographic diagram explaining [ComplexTopic], illustrated with colorful marker doodles, step-by-step arrows, concise summary cards, organized visual learning layout, high resolution.",
+      commandKey: "/visuallearningwhiteboard",
+      title: "Interactive Educational Concept Whiteboard",
+      slug: "interactive-educational-concept-whiteboard",
+      description: "Papan tulis edukasi interaktif dengan doodle spidol warna-warni dan diagram alur.",
+      promptTemplate: "Interactive educational classroom whiteboard explanation diagram of [Concept], top-left bold title '[Concept] EXPLAINED', colorful dry-erase marker doodles, step-by-step flowchart arrows, callout sticky notes, easy-to-understand visual hierarchy.",
       defaultParams: [
-        { key: "ComplexTopic", label: "Topic to Explain", default: "How Large Language Models (LLMs) & Transformers Work" }
+        { key: "Concept", label: "Educational / Scientific Concept", default: "Quantum Computing Qubits & Superposition" }
       ],
       categorySlug: "scientific-educational",
-      beforeImageUrl: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#0EA5E9",
-      tags: ["infographic", "science"]
+      beforeImageUrl: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#10B981",
+      tags: ["science", "infographic"]
     },
     {
-      commandKey: "/labeledcrosssection",
-      title: "Fully Labeled Engineering Cross-Section",
-      slug: "fully-labeled-engineering-cross-section",
-      description: "Irisan melintang komprehensif dengan garis penunjuk teks dan callout box berstandar majalah ilmiah.",
-      promptTemplate: "Detailed magazine scientific cross-section of [ComplexStructure], razor-sharp cutaway with clean callout text lines, color-coded internal sub-systems, realistic material lighting, informative educational poster format.",
+      commandKey: "/fulllabeledcrosssection",
+      title: "Technical Color Cross-Section with Legend",
+      slug: "technical-color-cross-section-with-legend",
+      description: "Potongan melintang penuh warna dengan nomor legenda teknis terindeks rapi.",
+      promptTemplate: "Full-bleed technical color cross-section rendering of [MachineOrOrgan], top-left header '[MachineOrOrgan] CROSS-SECTION', cut precisely down the center axis, exposing intricate inner chambers, fluid valves, and components, with fine white pointer lines connected to a numbered technical legend.",
       defaultParams: [
-        { key: "ComplexStructure", label: "Structure", default: "Modern Nuclear Fusion Tokamak Reactor" }
+        { key: "MachineOrOrgan", label: "Turbine / Engine / Organ", default: "Commercial Jet Turbofan Engine" }
       ],
-      categorySlug: "scientific-educational",
-      beforeImageUrl: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&auto=format&fit=crop&q=80",
+      categorySlug: "technical-engineering",
+      beforeImageUrl: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1519074069444-1ba4eae16e60?w=1000&auto=format&fit=crop&q=80",
       dominantColor: "#06B6D4",
-      tags: ["technical", "science", "infographic"]
+      tags: ["technical", "3d-render", "infographic"]
     },
     {
       commandKey: "/timelineboard",
-      title: "Evolutionary Timeline Infographic Board",
-      slug: "evolutionary-timeline-infographic-board",
-      description: "Garis waktu evolusi produk atau sejarah dari masa ke masa dalam satu horizontal panorama visual.",
-      promptTemplate: "Horizontal visual infographic board showing the evolutionary timeline of [EvolutionSubject] from [StartingEra] to modern day, 6 progressive generational models lined up sequentially, historical annotations, elegant display stand.",
+      title: "Historical Chronological Evolution Board",
+      slug: "historical-chronological-evolution-board",
+      description: "Infografis papan linimasa evolusi kronologis dari era vintage hingga masa depan.",
+      promptTemplate: "Horizontal chronological evolution timeline infographic board of [HistoricalEventOrTech], top-left title '[HistoricalEventOrTech] EVOLUTION TIMELINE', sequential milestone illustrations from vintage origins through modern iterations to futuristic concept designs, labeled dates and milestone badges.",
       defaultParams: [
-        { key: "EvolutionSubject", label: "Subject", default: "Space Exploration Suits" },
-        { key: "StartingEra", label: "Start Era", default: "1960s Apollo Era" }
+        { key: "HistoricalEventOrTech", label: "Technology / Design Evolution", default: "History of Space Suits (1960 - 2050)" }
       ],
       categorySlug: "scientific-educational",
       beforeImageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#6366F1",
+      afterImageUrl: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#3B82F6",
       tags: ["infographic", "science"]
     },
     {
       commandKey: "/crosssection",
-      title: "Architectural 3D Building Cross-Section",
-      slug: "architectural-3d-building-cross-section",
-      description: "Penampang irisan 3D struktur bangunan bertingkat memperlihatkan aktivitas interior tiap lantai.",
-      promptTemplate: "3D architectural dollhouse cross-section cut of [BuildingType], revealing multiple furnished interior floors, elevator shafts, underground foundation, warm interior ambient lights, architectural visualization 8k.",
+      title: "Architectural Structural Sectional Perspective",
+      slug: "architectural-structural-sectional-perspective",
+      description: "Potongan perspektif arsitektural longitudinal memperlihatkan struktur pondasi dan interior.",
+      promptTemplate: "Architectural longitudinal sectional perspective rendering of [ArchitectureOrObject], top-left title '[ArchitectureOrObject] ARCHITECTURAL SECTION', reinforced concrete foundation details, multi-level interior room elevations, steel rebar beams, ambient natural window lighting, 8k render.",
       defaultParams: [
-        { key: "BuildingType", label: "Building Concept", default: "Futuristic Eco-Friendly Biophilic Skyscraper" }
+        { key: "ArchitectureOrObject", label: "Building / Architecture", default: "Modern Brutalist Concrete Villa" }
       ],
       categorySlug: "technical-engineering",
-      beforeImageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#10B981",
-      tags: ["blueprint", "isometric", "3d-render"]
+      beforeImageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#64748B",
+      tags: ["technical", "3d-render"]
     },
     {
       commandKey: "/schematic",
-      title: "Electrical Circuit Logic Schematic",
-      slug: "electrical-circuit-logic-schematic",
-      description: "Diagram skematik simbolis kelistrikan dan aliran sistem logika kontrol.",
-      promptTemplate: "Professional electronic circuit schematic board for [ElectronicSystem], neon illuminated copper traces on matte black PCB, standard electrical logic gate symbols, resistor and capacitor micro-routes, clean vector layout.",
+      title: "High-Density Electronic Circuit Schematic",
+      slug: "high-density-electronic-circuit-schematic",
+      description: "Diagram skematik sirkuit elektronik dengan jalur tembaga PCB dan mikrocip beranotasi.",
+      promptTemplate: "High-density electronic engineering circuit schematic diagram of [CircuitOrSystem], top-left header '[CircuitOrSystem] PCB SCHEMATIC', gold and copper PCB trace bus lines, microchip pinout callouts, labeled capacitors, resistors, and test points, clean vector engineering layout on matte dark background.",
       defaultParams: [
-        { key: "ElectronicSystem", label: "Electronic System", default: "Quantum Processor Control Unit" }
+        { key: "CircuitOrSystem", label: "Electronic Device / Processor", default: "Quantum Microprocessor Board" }
       ],
       categorySlug: "technical-engineering",
       beforeImageUrl: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&auto=format&fit=crop&q=80",
       afterImageUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#06B6D4",
-      tags: ["technical", "blueprint"]
+      dominantColor: "#10B981",
+      tags: ["technical", "infographic"]
     },
     {
       commandKey: "/layerbylayer",
-      title: "Step-by-Step 3D Printing Layer Animation",
-      slug: "step-by-step-3d-printing-layer-animation",
-      description: "Tampilan penumpukan lapisan demi lapisan material secara sekuensial (3D printing / additive manufacturing).",
-      promptTemplate: "Progressive additive manufacturing visual of [ObjectToPrint] being 3D printed layer by layer, glowing blue laser sintering molten powder, visible microscopic micro-layer strata lines, high-precision industrial camera view.",
+      title: "3D Additive Manufacturing Build Visualization",
+      slug: "3d-additive-manufacturing-build-visualization",
+      description: "Visualisasi proses pencetakan 3D lapis demi lapis dengan garis deposisi laser berpendar.",
+      promptTemplate: "3D additive manufacturing layer-by-layer build visualization of [Object], top-left title '[Object] 3D PRINT DEPOSITION', progressive build plate showing half-sintered glowing laser deposition lines, micro-layer stratification textures, stereolithography showcase lighting.",
       defaultParams: [
-        { key: "ObjectToPrint", label: "3D Printed Object", default: "Titanium Aerodynamic Drone Propeller" }
+        { key: "Object", label: "Engineered Part / Sculpture", default: "Titanium Rocket Engine Nozzle" }
       ],
-      categorySlug: "3d-exploded-anatomy",
+      categorySlug: "technical-engineering",
       beforeImageUrl: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1000&auto=format&fit=crop&q=80",
       afterImageUrl: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#3B82F6",
+      dominantColor: "#06B6D4",
       tags: ["3d-render", "technical"]
     },
     {
       commandKey: "/piecebypiece",
-      title: "Modular Piece-by-Piece Assembly Diagram",
-      slug: "modular-piece-by-piece-assembly-diagram",
-      description: "Dekonstruksi modular per komponen bagian terisolasi dengan nomor instruksi perakitan.",
-      promptTemplate: "Assembly instruction diagram showing [ModularProduct] deconstructed piece by piece, numbered guide lines, snap-fit joints, isometric clean studio render, white background with subtle reflections.",
+      title: "Assembly Puzzle Flat-Lay Disassembly",
+      slug: "assembly-puzzle-flat-lay-disassembly",
+      description: "Tata letak pembongkaran produk ke setiap komponen individual, baut, dan pengencang.",
+      promptTemplate: "Ultra-clean knolling assembly puzzle flat-lay layout of [Object] disassembled down into every single individual component, bolt, screw, and fastener, top-left title '[Object] PIECE BY PIECE BREAKDOWN', arranged in orderly geometric rows on a matte studio surface with numerical part tags.",
       defaultParams: [
-        { key: "ModularProduct", label: "Modular Product", default: "Mechanical Robot Arm Exoskeleton" }
+        { key: "Object", label: "Hardware / Drone / Mechanism", default: "Vintage Game Boy Console" }
       ],
-      categorySlug: "technical-engineering",
-      beforeImageUrl: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=1000&auto=format&fit=crop&q=80",
-      afterImageUrl: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1000&auto=format&fit=crop&q=80",
-      dominantColor: "#6366F1",
-      tags: ["technical", "isometric", "product-design"]
+      categorySlug: "commercial-product",
+      beforeImageUrl: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1000&auto=format&fit=crop&q=80",
+      afterImageUrl: "https://images.unsplash.com/photo-1531525645387-7f14be1bdbbd?w=1000&auto=format&fit=crop&q=80",
+      dominantColor: "#EC4899",
+      tags: ["product-design", "infographic"]
     }
   ];
 
   for (let i = 0; i < initialCommands.length; i++) {
-    const item = initialCommands[i];
-    const categoryId = categoryMap.get(item.categorySlug);
+    const cmd = initialCommands[i];
+    const categoryId = categoryMap.get(cmd.categorySlug);
     if (!categoryId) continue;
 
-    const command = await prisma.command.upsert({
-      where: { commandKey: item.commandKey },
+    const upserted = await prisma.command.upsert({
+      where: { commandKey: cmd.commandKey },
       update: {
-        title: item.title,
-        slug: item.slug,
-        description: item.description,
-        promptTemplate: item.promptTemplate,
-        defaultParams: item.defaultParams,
-        beforeImageUrl: item.beforeImageUrl,
-        afterImageUrl: item.afterImageUrl,
-        dominantColor: item.dominantColor,
+        title: cmd.title,
+        slug: cmd.slug,
+        description: cmd.description,
+        promptTemplate: cmd.promptTemplate,
+        defaultParams: cmd.defaultParams,
+        beforeImageUrl: cmd.beforeImageUrl,
+        afterImageUrl: cmd.afterImageUrl,
+        dominantColor: cmd.dominantColor,
         categoryId: categoryId,
         orderIndex: i + 1,
-        status: "PUBLISHED",
-        isFeatured: i < 6 // First 6 featured on hero
+        isFeatured: i === 0 || i === 1,
+        status: "PUBLISHED"
       },
       create: {
-        commandKey: item.commandKey,
-        title: item.title,
-        slug: item.slug,
-        description: item.description,
-        promptTemplate: item.promptTemplate,
-        defaultParams: item.defaultParams,
-        beforeImageUrl: item.beforeImageUrl,
-        afterImageUrl: item.afterImageUrl,
-        dominantColor: item.dominantColor,
+        commandKey: cmd.commandKey,
+        title: cmd.title,
+        slug: cmd.slug,
+        description: cmd.description,
+        promptTemplate: cmd.promptTemplate,
+        defaultParams: cmd.defaultParams,
+        beforeImageUrl: cmd.beforeImageUrl,
+        afterImageUrl: cmd.afterImageUrl,
+        dominantColor: cmd.dominantColor,
         categoryId: categoryId,
         orderIndex: i + 1,
+        isFeatured: i === 0 || i === 1,
         status: "PUBLISHED",
-        isFeatured: i < 6,
-        createdById: adminUser.id,
-        supportedModels: ["ChatGPT", "Midjourney", "Flux"],
-        aspectRatioPresets: ["1:1", "16:9", "9:16", "4:5"],
-        promptVersions: {
-          create: {
-            versionNumber: 1,
-            promptTemplate: item.promptTemplate,
-            changelogNote: "Initial seed creation",
-            createdById: adminUser.id
-          }
-        }
+        createdById: adminUser.id
       }
     });
 
-    // Link Tags
-    for (const tagSlug of item.tags) {
-      const tagId = tagMap.get(tagSlug);
-      if (tagId) {
-        await prisma.commandTag.upsert({
-          where: {
-            commandId_tagId: {
-              commandId: command.id,
-              tagId: tagId
-            }
-          },
-          update: {},
-          create: {
-            commandId: command.id,
-            tagId: tagId
-          }
-        });
+    // Connect Tags
+    if (cmd.tags && cmd.tags.length > 0) {
+      await prisma.commandTag.deleteMany({ where: { commandId: upserted.id } });
+      for (const tagSlug of cmd.tags) {
+        const tagId = tagMap.get(tagSlug);
+        if (tagId) {
+          await prisma.commandTag.create({
+            data: { commandId: upserted.id, tagId }
+          }).catch(() => {});
+        }
       }
     }
   }
 
-  console.log(`✅ Successfully seeded 21 initial prompt commands to Supabase PostgreSQL!`);
+  console.log(`✅ Successfully seeded 21 enhanced technical prompt commands to Supabase PostgreSQL!`);
 }
 
 main()
   .catch((e) => {
-    console.error("❌ Seeding failed:", e);
+    console.error("❌ Seed error:", e);
     process.exit(1);
   })
   .finally(async () => {

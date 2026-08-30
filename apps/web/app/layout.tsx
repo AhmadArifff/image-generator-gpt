@@ -10,12 +10,19 @@ export const metadata: Metadata = {
   title: "gptcommand — AI Image Prompt Showcase & Studio",
   description:
     "Explore 21+ technical AI image prompts (/explodedview, /anatomy, /blueprint, /cutaway) with interactive before & after image sliders, 1-click prompt generator, and multi-model support.",
-  keywords: ["AI prompt", "ChatGPT DALL-E", "Midjourney", "Flux", "exploded view", "blueprint", "x-ray", "prompt engineering"],
+  keywords: ["AI prompt", "ChatGPT DALL-E", "Midjourney", "Flux", "exploded view", "blueprint", "x-ray", "cutaway", "prompt engineering"],
   authors: [{ name: "Ahmad Arif" }],
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
   openGraph: {
     title: "gptcommand — Transform Standard Photos into Technical AI Masterpieces",
     description: "Interactive before/after showcase and prompt generator for ChatGPT, Midjourney, and Flux.",
-    type: "website"
+    type: "website",
   }
 };
 
